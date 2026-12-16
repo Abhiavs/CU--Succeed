@@ -11,7 +11,7 @@ const services = [
   ["Faculty Development Training", "facult.png", "Modern teaching methods, technology integration, and continuous professional growth for stronger academic outcomes."],
   ["Corporate Training", "emplo.png", "Focused learning that builds adaptable teams, aligns capability with business goals, and drives sustained success."],
 ];
-const clients = ["logo1.png", "logo2.jpg", "logo3.png", "logo4.jpg", "logo5.jpg", "logo6.jpg", "logo7.jpg", "logo8.jpg"];
+const clients = ["logo1.png", "logo2.jpg", "logo3.png", "logo4.jpg", "logo5.jpg", "logo6.jpg", "logo7.jpg", "logo8.jpg", "logo9.jpg", "logo10.png", "logo11.jpeg", "logo12.jpeg", "logo13.png"];
 
 export default async function Home() {
   const session = await getServerSession(authOptions);
