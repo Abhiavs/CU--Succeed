@@ -267,7 +267,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ARMED Section (Exact Mirror Layout with Offset Steps and Circular GIF Cards) */}
+      {/* ARMED Section */}
       <section className="py-24 bg-[#f4fbfb] relative overflow-hidden" id="armed">
         <div className="container mx-auto max-w-7xl px-5">
           <div className="row flex items-center justify-between">
@@ -419,10 +419,10 @@ export default function Home() {
       <footer className="border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">
         <div className="container mx-auto max-w-7xl px-5 space-y-4">
           <img src="/landing/img/CUS.png" alt="CUSucceed" className="mx-auto h-10 w-auto mb-2" />
-          <p>© {new Date().getFullYear()} CUSucceed. All rights reserved. Designed & Developed by Nexxera.</p>
+          <p>© {new Date().getFullYear()} CUSucceed. All rights reserved.</p>
           <div className="flex justify-center gap-6 font-medium text-slate-600">
             <Link href="/signup" className="hover:text-[#006f73]">Student Signup</Link>
-            <Link href="/tpo-login" className="hover:text-#[006f73]">TPO Login</Link>
+            <Link href="/tpo-login" className="hover:text-[#006f73]">TPO Login</Link>
             <Link href="/admin-login" className="hover:text-[#006f73]">Admin Login</Link>
           </div>
         </div>
