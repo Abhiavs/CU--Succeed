@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -45,27 +45,26 @@ export default function GalleryPage() {
       </nav>
 
       {/* Gallery Header */}
-      <section className="py-16 bg-gradient-to-br from-[#f4fbfb] via-white to-[#e2f5ee] text-center">
-        <div className="container mx-auto max-w-4xl px-5">
-          <Badge variant="outline" className="border-[#006f73]/30 text-[#006f73] px-4 py-1.5 text-sm font-normal mb-3">Our Moments</Badge>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#006f73]">CUSucceed Gallery</h1>
-          <p className="mt-4 text-slate-600 text-lg leading-relaxed">
-            Glimpses of our impactful training sessions, workshops, corporate events, and student achievements across India.
-          </p>
+      <section className="py-20 bg-white text-center">
+        <div className="container mx-auto max-w-4xl px-5 space-y-4">
+          <Badge variant="outline" className="border-[#006f73]/30 text-[#006f73] px-4 py-1.5 text-sm font-normal">Our gallery</Badge>
+          <h1 className="text-3xl sm:text-5xl font-light text-slate-800 leading-tight">
+            Life At CUSucceed Is <strong className="text-[#006f73] font-bold">Easy And Simple</strong> And We <strong className="text-[#006f73] font-bold">Love</strong> What We Do
+          </h1>
         </div>
       </section>
 
       {/* Gallery Grid */}
-      <section className="py-20 bg-white">
+      <section className="pb-24 bg-white">
         <div className="container mx-auto max-w-7xl px-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
             {galleryImages.map((img, idx) => (
-              <div key={img} className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl group">
-                <div className="overflow-hidden bg-slate-100 aspect-[4/3]">
+              <div key={img} className="p-3 bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_rgba(0,0,0,0.05)] transition hover:shadow-xl hover:-translate-y-1">
+                <div className="overflow-hidden rounded-xl bg-slate-50 aspect-[4/3] flex items-center justify-center p-2">
                   <img
                     src={`/landing/img/gallery/${img}`}
                     alt={`CUSucceed Gallery Event ${idx + 1}`}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover rounded-lg"
                     loading="lazy"
                   />
                 </div>
