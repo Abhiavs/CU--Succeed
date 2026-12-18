@@ -1,280 +1,158 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { redirect } from "next/navigation";
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import Link from "next/link";
 import {
-  BrainCircuit,
+  GraduationCap,
+  Sparkles,
+  ArrowRight,
   CheckCircle2,
-  Hash,
+  Clock,
+  Award,
   BookOpen,
   Building2,
-  CircleDot,
+  UserCheck,
 } from "lucide-react";
 
-const CORE_PROGRAM_ID = "prog_succeed_core";
-
-export default async function StudentDashboard() {
+export default async function StudentDashboardPage() {
   const session = await getServerSession(authOptions);
-
-  if (!session || session.user.role !== "STUDENT") {
-    redirect("/login");
-  }
-
-  const studentId = session.user.id;
-  const studentName = session.user.name || "Student";
-  const rollNumber = session.user.rollNumber || "SUC-2026-042";
-  const branch = session.user.branch || "Computer Science & Engineering";
-  const year = session.user.year || "3rd";
-  const collegeName = session.user.collegeName || "CU Succeed of Technology";
-  const batch = session.user.batch || "—";
-
-  // Check if POST assessment is published
-  const program = await prisma.program.findUnique({
-    where: { id: CORE_PROGRAM_ID },
-    select: { postAssessmentPublished: true },
-  });
-
-  const postPublished = program?.postAssessmentPublished ?? false;
-
-  // Get all permanently completed modules from the database
-  const completedAttempts = await prisma.attempt.findMany({
-    where: {
-      studentId,
-      status: "COMPLETED",
+  const student = await prisma.user.findUnique({
+    where: { id: session?.user.id },
+    include: {
+      attempts: {
+        include: {
+          assessment: true,
+        },
+      },
+      certificates: {
+        include: {
+          program: true,
+        },
+      },
     },
   });
 
-  const psychometricAttempt = completedAttempts.find(
-    (attempt) => attempt.category === "PSYCHOMETRIC"
-  );
+  const year = student?.year || "1st";
+  const branch = student?.branch || "Computer Science";
+  const collegeName = student?.collegeName || "Pravara Rural Engineering College, Loni";
+  const batch = student?.batch || "Batch 2.1";
+  const assessmentType = student?.assessmentType || "PRE";
 
-  // Get PRE and POST wheel scores
-  const wheelScores = await prisma.wheelScore.findMany({
-    where: { studentId },
-    orderBy: { createdAt: "desc" },
-  });
-
-  const preWheelScore = wheelScores.find((score) => score.type === "PRE");
-  const postWheelScore = wheelScores.find((score) => score.type === "POST");
-
-  // Dashboard state comes from the database
-  const state = {
-    psychometricCompleted: !!psychometricAttempt,
-    psychometricScore: psychometricAttempt?.score ?? 0,
-
-    preWheelCompleted: !!preWheelScore,
-    preWheelAverage: preWheelScore?.averageScore ?? 0,
-    preWheelReattemptAllowed: preWheelScore?.reattemptAllowed === true,
-
-    postWheelCompleted: !!postWheelScore,
-    postWheelAverage: postWheelScore?.averageScore ?? 0,
-  };
-
-  // Count completion (PRE assessment + PRE wheel as one unit, POST wheel separate if published)
-  let completedCount = 0;
-  const preStageCompleted = state.psychometricCompleted && state.preWheelCompleted;
-
-  if (preStageCompleted) completedCount++;
-  if (postPublished && state.postWheelCompleted) completedCount++;
-
-  const totalModules = postPublished ? 2 : 1; // PRE stage + POST wheel (if published)
-  const completionPct = Math.round((completedCount / totalModules) * 100);
+  const completedAttempts = student?.attempts.filter((a) => a.status === "COMPLETED") || [];
+  const hasCompletedAssessment = completedAttempts.length > 0;
 
   return (
-    <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6 text-slate-100">
-      {/* Candidate Profile Header Card */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-6 shadow-sm">
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-          <div className="space-y-2 text-left">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="default" className="text-xs">
-                STUDENT ASSESSMENT JOURNEY
-              </Badge>
-              <Badge variant="secondary" className="text-xs">
-                {year} YEAR COHORT{batch !== "—" ? ` • ${batch}` : ""}
-              </Badge>
+    <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
+      {/* Welcome Banner */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#006f73] to-[#14574f] p-8 sm:p-10 text-white shadow-xl">
+        <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="relative z-10 space-y-3">
+          <Badge className="bg-white/20 text-white border-white/20">
+            Student Portal • {batch}
+          </Badge>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+            Welcome back, {student?.name || session?.user.name}!
+          </h1>
+          <p className="text-emerald-100 text-sm max-w-2xl leading-relaxed">
+            Ready to continue your professional development journey? Complete your competency assessments and track your skill growth.
+          </p>
+          <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-medium">
+              <GraduationCap className="w-4 h-4 text-emerald-300" />
+              <span>{year} Year</span>
             </div>
-
-            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              {studentName}
-            </h1>
-
-            {/* Candidate Metadata Strip */}
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <Hash className="w-3.5 h-3.5 text-slate-400" />
-                Roll: <strong className="text-slate-200">{rollNumber}</strong>
-              </span>
-              <span className="text-slate-600">•</span>
-              <span className="flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-slate-400" />
-                Branch: <strong className="text-slate-200">{branch}</strong>
-              </span>
-              <span className="text-slate-600">•</span>
-              <span className="flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                College: <strong className="text-slate-200">{collegeName}</strong>
-              </span>
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-medium">
+              <BookOpen className="w-4 h-4 text-emerald-300" />
+              <span>{branch}</span>
             </div>
-          </div>
-
-          {/* Overall Progress Widget */}
-          <div className="p-4 rounded-lg bg-slate-950/80 border border-slate-800 w-full lg:w-60 space-y-2 flex-shrink-0">
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-slate-400">Overall Completion</span>
-              <span className="font-bold text-blue-400 font-mono">{completionPct}%</span>
-            </div>
-            <Progress value={completionPct} className="h-1.5" />
-            <div className="text-[11px] text-slate-400">
-              {completedCount} of {totalModules} Stage{totalModules > 1 ? 's' : ''} Completed
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-medium">
+              <Building2 className="w-4 h-4 text-emerald-300" />
+              <span>{collegeName}</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Assessment Modules Section */}
-      <div className="space-y-4 text-left">
-        <div>
-          <h2 className="text-lg font-bold text-white">Assessment Stages</h2>
-          <p className="text-xs text-slate-400">
-            Complete the PRE assessment stage before training, then POST assessment after development.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-          {/* PRE Stage: Psychometric + Wheel combined */}
-          <Card className="border-slate-800 bg-slate-900/90 flex flex-col justify-between">
-            <CardContent className="p-5 flex flex-col h-full justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-9 h-9 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-blue-400 font-bold">
-                    <BrainCircuit className="w-5 h-5" />
-                  </div>
-                  {preStageCompleted ? (
-                    <Badge variant="default" className="text-xs">
-                      Completed
-                    </Badge>
-                  ) : state.psychometricCompleted ? (
-                    <Badge variant="secondary" className="text-xs">
-                      In Progress
-                    </Badge>
-                  ) : (
-                    <Badge variant="outline" className="text-xs text-amber-400 border-amber-500/30">
-                      Pending
-                    </Badge>
-                  )}
-                </div>
-
-                <div>
-                  <div className="text-[10px] font-mono font-semibold text-blue-400 uppercase mb-0.5">
-                    PRE Assessment
-                  </div>
-                  <h3 className="font-bold text-base text-white">Psychometric + Competency Wheel</h3>
-                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    Baseline assessment: situational judgment questions + 8-dimension self-rating before training.
-                  </p>
-                </div>
-
-                <div className="space-y-1 text-[11px] text-slate-300">
-                  <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className={`w-3 h-3 ${state.psychometricCompleted ? 'text-blue-400' : 'text-slate-600'}`} />
-                    <span className={state.psychometricCompleted ? '' : 'text-slate-500'}>Psychometric: {state.psychometricCompleted ? `${state.psychometricScore}%` : 'Not started'}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className={`w-3 h-3 ${state.preWheelCompleted ? 'text-blue-400' : 'text-slate-600'}`} />
-                    <span className={state.preWheelCompleted ? '' : 'text-slate-500'}>Wheel: {state.preWheelCompleted ? `${state.preWheelAverage.toFixed(1)}/10` : 'Not started'}</span>
-                  </div>
-                </div>
+      {/* Action Card / Assessment Status */}
+      <div className="grid gap-6 md:grid-cols-3">
+        <Card className="border-gray-200 dark:border-slate-800 bg-white dark:bg-[#143a41] shadow-lg md:col-span-2">
+          <CardContent className="p-8 space-y-6 flex flex-col justify-between h-full">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono font-bold text-[#006f73] dark:text-emerald-400 uppercase tracking-wider">
+                  Assessment Status
+                </span>
+                <Badge variant={hasCompletedAssessment ? "default" : "secondary"} className={hasCompletedAssessment ? "bg-emerald-600 text-white" : "bg-amber-500/20 text-amber-600 dark:text-amber-400"}>
+                  {hasCompletedAssessment ? "Completed" : "Pending Assessment"}
+                </Badge>
               </div>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                {hasCompletedAssessment ? "Assessments Submitted Successfully" : "Start Your Competency Assessment"}
+              </h2>
+              <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+                {hasCompletedAssessment
+                  ? "You have completed your evaluations. View your detailed scorecard, skill wheel analysis, and performance reports below."
+                  : "Complete your Aptitude and Psychometric evaluations to build your professional profile and unlock personalized insights."}
+              </p>
+            </div>
 
-              <div className="flex gap-2">
-                {!state.psychometricCompleted && (
-                  <Link href="/student/assessment/psychometric" className="flex-1">
-                    <Button size="sm" className="w-full h-9 text-xs">
-                      Start Psychometric
+            <div className="pt-4 flex flex-wrap items-center gap-4">
+              {hasCompletedAssessment ? (
+                <>
+                  <Link href="/student/results">
+                    <Button className="bg-[#006f73] hover:bg-[#14574f] text-white font-semibold">
+                      View Scorecard & Results
+                      <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>
                   </Link>
-                )}
-                {state.psychometricCompleted && !state.preWheelCompleted && (
-                  <Link href="/student/wheel" className="flex-1">
-                    <Button size="sm" className="w-full h-9 text-xs">
-                      Complete Wheel
+                  <Link href="/student/wheel">
+                    <Button variant="outline" className="border-[#006f73] text-[#006f73] hover:bg-[#006f73]/10 font-semibold">
+                      Wheel of Life Analysis
                     </Button>
                   </Link>
-                )}
-                {preStageCompleted && state.preWheelReattemptAllowed && (
-                  <Link href="/student/wheel" className="flex-1">
-                    <Button size="sm" variant="outline" className="w-full h-9 text-xs">
-                      Retake PRE Wheel
-                    </Button>
-                  </Link>
-                )}
+                </>
+              ) : (
+                <Link href="/student/assessment-selection">
+                  <Button className="bg-[#006f73] hover:bg-[#14574f] text-white font-semibold px-6 py-3">
+                    Start Assessment Now
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </Link>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Quick Stats */}
+        <div className="space-y-4">
+          <Card className="border-gray-200 dark:border-slate-800 bg-white dark:bg-[#143a41] shadow-md">
+            <CardContent className="p-6 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#006f73]/10 dark:bg-emerald-500/20 flex items-center justify-center text-[#006f73] dark:text-emerald-400 font-bold">
+                <CheckCircle2 className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-xs text-gray-500 dark:text-slate-400 font-medium">Completed Tests</p>
+                <p className="text-2xl font-extrabold text-gray-900 dark:text-white">{completedAttempts.length}</p>
               </div>
             </CardContent>
           </Card>
 
-          {/* POST Wheel - Only show if published */}
-          {postPublished && (
-            <Card className="border-sky-900/50 bg-slate-900/90 flex flex-col justify-between">
-              <CardContent className="p-5 flex flex-col h-full justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 font-bold">
-                      <CircleDot className="w-5 h-5" />
-                    </div>
-                    {state.postWheelCompleted ? (
-                      <Badge className="text-xs bg-sky-500">
-                        Completed • {state.postWheelAverage.toFixed(1)}/10
-                      </Badge>
-                    ) : (
-                      <Badge variant="outline" className="text-xs text-amber-400 border-amber-500/30">
-                        Pending
-                      </Badge>
-                    )}
-                  </div>
-
-                  <div>
-                    <div className="text-[10px] font-mono font-semibold text-sky-400 uppercase mb-0.5">
-                      POST Assessment
-                    </div>
-                    <h3 className="font-bold text-base text-white">POST Competency Wheel</h3>
-                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                      Post-training evaluation: re-rate yourself across the same 8 dimensions to measure growth.
-                    </p>
-                  </div>
-
-                  <div className="space-y-1 text-[11px] text-slate-300">
-                    <div className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-sky-400" />
-                      <span>Compare PRE vs POST</span>
-                    </div>
-                  </div>
-                </div>
-
-                <Link
-                  href={
-                    state.postWheelCompleted
-                      ? "/student/results?view=post"
-                      : "/student/post-wheel"
-                  }
-                  className="flex-1"
-                >
-                  <Button size="sm" className="w-full h-9 text-xs bg-sky-600 hover:bg-sky-700">
-                    {state.postWheelCompleted ? 'View POST Report' : 'Start POST Wheel'}
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          )}
+          <Card className="border-gray-200 dark:border-slate-800 bg-white dark:bg-[#143a41] shadow-md">
+            <CardContent className="p-6 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#006f73]/10 dark:bg-emerald-500/20 flex items-center justify-center text-[#006f73] dark:text-emerald-400 font-bold">
+                <Award className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-xs text-gray-500 dark:text-slate-400 font-medium">Certificates Earned</p>
+                <p className="text-2xl font-extrabold text-gray-900 dark:text-white">{student?.certificates.length || 0}</p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
-
-      </div>
+    </div>
   );
 }
