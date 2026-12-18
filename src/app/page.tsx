@@ -5,7 +5,7 @@ import { ArrowRight, Mail, MapPin, Phone, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const services = [
   [
@@ -40,8 +40,27 @@ const armedValues = [
 ];
 
 export default function Home() {
-  const [session, setSession] = useState<any>(null);
-  const dashboardHref = "/signup";
+  useEffect(() => {
+    const cards = document.querySelectorAll('.mycard');
+    const observer = new IntersectionObserver(entries => {
+      let allVisible = false;
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          allVisible = true;
+          observer.unobserve(entry.target);
+        }
+      });
+      if (allVisible) {
+        cards.forEach(card => {
+          card.classList.add('visible');
+        });
+      }
+    }, { threshold: 0 });
+
+    cards.forEach(card => {
+      observer.observe(card);
+    });
+  }, []);
 
   return (
     <main className="main" id="top">
@@ -53,9 +72,7 @@ export default function Home() {
               <img className="pt-2 h-14 w-auto" src="/landing/img/CUS.png" alt="CUSucceed logo" width="220" />
             </a>
           </div>
-          <div className="hidden lg:flex items-center gap-8 font-semibold text-slate-700">
-            {/* Navigation links removed as requested */}
-          </div>
+          <div className="hidden lg:flex items-center gap-8 font-semibold text-slate-700"></div>
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <Link href="/tpo-login" className="hidden sm:inline-block">
@@ -68,7 +85,7 @@ export default function Home() {
                 Admin Login
               </Button>
             </Link>
-            <Link href={dashboardHref}>
+            <Link href="/signup">
               <Button size="sm" className="bg-[#006f73] text-white hover:bg-[#14574f] font-semibold">
                 Get Started
                 <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -250,28 +267,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ARMED Section */}
+      {/* ARMED Section (Exact Mirror Layout with Offset Steps and Circular GIF Cards) */}
       <section className="py-24 bg-[#f4fbfb] relative overflow-hidden" id="armed">
         <div className="container mx-auto max-w-7xl px-5">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div className="space-y-6">
-              <Badge variant="outline" className="border-[#006f73]/30 text-[#006f73] px-4 py-1.5 text-sm font-normal">Why CUSucceed</Badge>
-              <h2 className="text-3xl sm:text-4xl font-light text-slate-800">
-                Because we are <strong className="text-[#006f73] font-bold">Armed</strong>
-              </h2>
-              <div className="grid gap-4 sm:grid-cols-1 max-w-md pt-2">
-                {armedValues.map(([letter, value]) => (
-                  <div key={letter} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm border border-slate-200/80 transition hover:shadow-md">
-                    <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl bg-slate-50 flex items-center justify-center p-1">
-                      <img src={`/landing/img/logos/${letter}.gif`} alt={value} className="h-full w-full object-cover rounded-lg" />
+          <div className="row flex items-center justify-between">
+            <div className="col-lg-7 col-md-12">
+              <div className="text-left mb-8">
+                <Badge variant="outline" className="border-[#006f73]/30 text-[#006f73] px-4 py-1.5 text-sm font-normal mb-3">Why CUSucceed</Badge>
+                <h2 className="text-3xl sm:text-4xl font-light text-slate-800">
+                  Because we are <strong className="text-[#006f73] font-bold">Armed</strong>
+                </h2>
+              </div>
+              <div className="mycards-container space-y-5">
+                {armedValues.map(([letter, value], index) => (
+                  <div
+                    key={letter}
+                    className="mycard transition-all duration-500 ease-in-out bg-white rounded-xl shadow-[inset_5px_5px_10px_#a9a9aa33,inset_-5px_-5px_10px_#ffffff7e] flex items-center h-[70px] relative pl-[140px]"
+                    style={{
+                      marginLeft: `${index * 80}px`,
+                      maxWidth: '420px'
+                    }}
+                  >
+                    <div className="absolute top-1/2 -left-[30px] -translate-y-1/2 w-[130px] h-[130px] rounded-full overflow-hidden bg-white shadow-[_-5px_-5px_8px_#ffffff7a,5px_5px_8px_#a9a9aa7a] z-10 p-1">
+                      <img src={`/landing/img/logos/${letter}.gif`} alt={value} className="w-full h-full object-cover rounded-full" />
                     </div>
-                    <span className="text-lg font-bold text-slate-800">{value}</span>
+                    <div className="info px-5">
+                      <span className="font-bold text-xl sm:text-2xl bg-gradient-to-r from-[#4bb781] to-[#094346] bg-clip-text text-transparent">{value}</span>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="flex justify-center">
-              <img src="/landing/icons/armed.png" alt="CUSucceed ARMED values" className="max-h-[500px] w-auto object-contain drop-shadow-xl" />
+
+            <div className="col-lg-5 col-md-12 mt-10 lg:mt-0 flex justify-center">
+              <img src="/landing/icons/armed.png" alt="CUSucceed ARMED values ninja" className="max-h-[550px] w-auto object-contain drop-shadow-2xl" />
             </div>
           </div>
         </div>
@@ -393,7 +422,7 @@ export default function Home() {
           <p>© {new Date().getFullYear()} CUSucceed. All rights reserved. Designed & Developed by Nexxera.</p>
           <div className="flex justify-center gap-6 font-medium text-slate-600">
             <Link href="/signup" className="hover:text-[#006f73]">Student Signup</Link>
-            <Link href="/tpo-login" className="hover:text-[#006f73]">TPO Login</Link>
+            <Link href="/tpo-login" className="hover:text-#[006f73]">TPO Login</Link>
             <Link href="/admin-login" className="hover:text-[#006f73]">Admin Login</Link>
           </div>
         </div>
