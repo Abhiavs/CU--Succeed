@@ -42,28 +42,28 @@ export default function SelectYearPage() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen relative overflow-hidden bg-slate-950 p-4">
+    <div className="flex justify-center items-center min-h-screen relative overflow-hidden bg-gray-50 dark:bg-[#0b2227] p-4 transition-colors">
       {/* Background Glow */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#006f73]/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
 
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#6fbf58]/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
 
-      <Card className="border-white/10 bg-slate-900/85 backdrop-blur-xl w-full max-w-2xl shadow-2xl">
+      <Card className="border-gray-200 dark:border-slate-800 bg-white dark:bg-[#143a41] shadow-2xl w-full max-w-2xl relative transition-colors">
         <CardContent className="p-8 sm:p-10 space-y-8">
 
           {/* Branding */}
           <div className="text-center space-y-3 flex flex-col items-center">
             <Logo href="/" size="lg" />
 
-            <Badge variant="default" className="text-xs">
+            <Badge variant="outline" className="border-[#006f73]/30 text-[#006f73] text-xs">
               CU-SUCCEED
             </Badge>
 
-            <h1 className="text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
               Assessment Setup
             </h1>
 
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-gray-500 dark:text-slate-300">
               Select your academic year and assessment type to continue.
             </p>
           </div>
@@ -71,15 +71,15 @@ export default function SelectYearPage() {
           {/* Step 1: Academic Year */}
           <div className="space-y-3">
             <div>
-              <div className="text-[11px] font-mono font-semibold text-blue-400 uppercase">
+              <div className="text-[11px] font-mono font-semibold text-[#006f73] dark:text-emerald-400 uppercase">
                 Step 1
               </div>
 
-              <h2 className="text-lg font-bold text-white">
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">
                 Select Academic Year
               </h2>
 
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-gray-500 dark:text-slate-300 mt-1">
                 Choose your current academic year.
               </p>
             </div>
@@ -92,8 +92,8 @@ export default function SelectYearPage() {
                   onClick={() => setSelectedYear(y.id)}
                   className={`w-full p-4 rounded-xl border text-left transition-all ${
                     selectedYear === y.id
-                      ? "border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500"
-                      : "border-slate-800 bg-slate-950/50 hover:border-slate-700"
+                      ? "border-[#006f73] bg-[#006f73]/10 ring-1 ring-[#006f73]"
+                      : "border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-950/50 hover:border-[#006f73]/50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -101,26 +101,26 @@ export default function SelectYearPage() {
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                           selectedYear === y.id
-                            ? "bg-indigo-500/20 text-blue-400"
-                            : "bg-slate-800 text-slate-400"
+                            ? "bg-[#006f73]/20 text-[#006f73] dark:text-emerald-400"
+                            : "bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400"
                         }`}
                       >
                         <GraduationCap className="w-5 h-5" />
                       </div>
 
                       <div>
-                        <div className="font-bold text-white text-sm">
+                        <div className="font-bold text-gray-900 dark:text-white text-sm">
                           {y.label}
                         </div>
 
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
                           {y.subtitle}
                         </div>
                       </div>
                     </div>
 
                     {selectedYear === y.id && (
-                      <CheckCircle2 className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[#006f73] dark:text-emerald-400 flex-shrink-0" />
                     )}
                   </div>
                 </button>
@@ -131,15 +131,15 @@ export default function SelectYearPage() {
           {/* Step 2: Pre-Assessment */}
           <div className="space-y-3">
             <div>
-              <div className="text-[11px] font-mono font-semibold text-blue-400 uppercase">
+              <div className="text-[11px] font-mono font-semibold text-[#006f73] dark:text-emerald-400 uppercase">
                 Step 2
               </div>
 
-              <h2 className="text-lg font-bold text-white">
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">
                 Select Assessment
               </h2>
 
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-gray-500 dark:text-slate-300 mt-1">
                 Your initial assessment is a Pre-Assessment.
               </p>
             </div>
@@ -150,10 +150,10 @@ export default function SelectYearPage() {
               onClick={() => setSelectedAssessment("PRE")}
               className={`w-full p-5 rounded-xl border text-left transition-all ${
                 !selectedYear
-                  ? "border-slate-800 bg-slate-950/30 opacity-50 cursor-not-allowed"
+                  ? "border-gray-200 dark:border-slate-800 bg-gray-100 dark:bg-slate-950/30 opacity-50 cursor-not-allowed"
                   : selectedAssessment === "PRE"
-                  ? "border-blue-500 bg-blue-500/10 ring-1 ring-blue-500"
-                  : "border-slate-800 bg-slate-950/50 hover:border-slate-700"
+                  ? "border-[#006f73] bg-[#006f73]/10 ring-1 ring-[#006f73]"
+                  : "border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-950/50 hover:border-[#006f73]/50"
               }`}
             >
               <div className="flex items-center justify-between">
@@ -161,26 +161,26 @@ export default function SelectYearPage() {
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center ${
                       selectedAssessment === "PRE"
-                        ? "bg-blue-500/20 text-blue-400"
-                        : "bg-slate-800 text-slate-400"
+                        ? "bg-[#006f73]/20 text-[#006f73] dark:text-emerald-400"
+                        : "bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400"
                     }`}
                   >
                     <BrainCircuit className="w-5 h-5" />
                   </div>
 
                   <div>
-                    <div className="font-bold text-white">
+                    <div className="font-bold text-gray-900 dark:text-white">
                       Pre-Assessment
                     </div>
 
-                    <div className="text-xs text-slate-400 mt-1">
+                    <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">
                       Initial student competency assessment
                     </div>
                   </div>
                 </div>
 
                 {selectedAssessment === "PRE" && (
-                  <CheckCircle2 className="w-5 h-5 text-blue-400" />
+                  <CheckCircle2 className="w-5 h-5 text-[#006f73] dark:text-emerald-400" />
                 )}
               </div>
             </button>
@@ -192,7 +192,7 @@ export default function SelectYearPage() {
             onClick={handleContinue}
             disabled={!selectedYear || !selectedAssessment}
             size="lg"
-            className="w-full rounded-2xl"
+            className="w-full bg-[#006f73] hover:bg-[#14574f] text-white rounded-2xl font-semibold"
           >
             <span className="flex items-center gap-2">
               Continue to Assessment Selection
@@ -200,7 +200,7 @@ export default function SelectYearPage() {
             </span>
           </Button>
 
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-xs text-gray-500 dark:text-slate-400">
             Your selection will be used for this assessment session.
           </p>
 
