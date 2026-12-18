@@ -81,7 +81,7 @@ export default function SignupPage() {
           rollNumber,
           branch,
           batch: "Batch 2.1",
-          year: year.replace(" Year", "").toLowerCase(),
+          year,
           assessmentType: "PRE",
           collegeName,
         }),
