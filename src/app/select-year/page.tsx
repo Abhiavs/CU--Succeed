@@ -15,6 +15,13 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
+const YEARS = [
+  { id: "1st", label: "1st Year", subtitle: "Undergraduate • First Year" },
+  { id: "2nd", label: "2nd Year", subtitle: "Undergraduate • Second Year" },
+  { id: "3rd", label: "3rd Year", subtitle: "Undergraduate • Third Year" },
+  { id: "4th", label: "4th Year", subtitle: "Undergraduate • Final Year" },
+];
+
 export default function SelectYearPage() {
   const router = useRouter();
 
@@ -24,13 +31,9 @@ export default function SelectYearPage() {
   const handleContinue = () => {
     if (!selectedYear || !selectedAssessment) return;
 
-    // Keep the student's selection available for the assessment flow.
     sessionStorage.setItem("selectedYear", selectedYear);
     sessionStorage.setItem("assessmentType", selectedAssessment);
 
-    // IMPORTANT:
-    // Registration is already complete.
-    // Do NOT send the student back to /signup.
     router.push(
       `/student/assessment-selection?year=${encodeURIComponent(
         selectedYear
@@ -81,43 +84,48 @@ export default function SelectYearPage() {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setSelectedYear("1st")}
-              className={`w-full p-5 rounded-xl border text-left transition-all ${
-                selectedYear === "1st"
-                  ? "border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500"
-                  : "border-slate-800 bg-slate-950/50 hover:border-slate-700"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div
-                    className={`w-11 h-11 rounded-xl flex items-center justify-center ${
-                      selectedYear === "1st"
-                        ? "bg-indigo-500/20 text-blue-400"
-                        : "bg-slate-800 text-slate-400"
-                    }`}
-                  >
-                    <GraduationCap className="w-5 h-5" />
-                  </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {YEARS.map((y) => (
+                <button
+                  key={y.id}
+                  type="button"
+                  onClick={() => setSelectedYear(y.id)}
+                  className={`w-full p-4 rounded-xl border text-left transition-all ${
+                    selectedYear === y.id
+                      ? "border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500"
+                      : "border-slate-800 bg-slate-950/50 hover:border-slate-700"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                          selectedYear === y.id
+                            ? "bg-indigo-500/20 text-blue-400"
+                            : "bg-slate-800 text-slate-400"
+                        }`}
+                      >
+                        <GraduationCap className="w-5 h-5" />
+                      </div>
 
-                  <div>
-                    <div className="font-bold text-white">
-                      1st Year
+                      <div>
+                        <div className="font-bold text-white text-sm">
+                          {y.label}
+                        </div>
+
+                        <div className="text-[11px] text-slate-400 mt-0.5">
+                          {y.subtitle}
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="text-xs text-slate-400 mt-1">
-                      Undergraduate • First Year
-                    </div>
+                    {selectedYear === y.id && (
+                      <CheckCircle2 className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                    )}
                   </div>
-                </div>
-
-                {selectedYear === "1st" && (
-                  <CheckCircle2 className="w-5 h-5 text-blue-400" />
-                )}
-              </div>
-            </button>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Step 2: Pre-Assessment */}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter} from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/button";
@@ -37,19 +37,17 @@ const COLLEGES = [
   "Pravara Rural Engineering College, Loni",
 ];
 
-const BATCHES = ["Batch 2.1"];
+const YEARS = ["1st Year", "2nd Year", "3rd Year", "4th Year"];
 
 export default function SignupPage() {
   const router = useRouter();
-
-  const selectedYear = "1st";
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rollNumber, setRollNumber] = useState("");
   const [branch, setBranch] = useState("");
-  const [batch, setBatch] = useState("Batch 2.1");
+  const [year, setYear] = useState("1st Year");
   const [collegeName, setCollegeName] = useState("");
 
   const [error, setError] = useState("");
@@ -82,8 +80,8 @@ export default function SignupPage() {
           password,
           rollNumber,
           branch,
-          batch,
-          year: selectedYear,
+          batch: "Batch 2.1",
+          year: year.replace(" Year", "").toLowerCase(),
           assessmentType: "PRE",
           collegeName,
         }),
@@ -145,13 +143,6 @@ export default function SignupPage() {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
               Student Registration
             </h2>
-
-            <p className="text-xs text-gray-500 dark:text-slate-400">
-              Academic Year:{" "}
-              <span className="text-[#006f73] dark:text-blue-400 font-semibold">
-                First Year
-              </span>
-            </p>
           </div>
 
           {/* Error */}
@@ -195,27 +186,27 @@ export default function SignupPage() {
               />
             </div>
 
-            {/* Batch Selection */}
+            {/* Year Selection */}
             <div className="space-y-1.5">
-              <Label htmlFor="batch" className="flex items-center gap-1.5 text-gray-700 dark:text-slate-300 text-xs font-medium">
-                Batch
+              <Label htmlFor="year" className="flex items-center gap-1.5 text-gray-700 dark:text-slate-300 text-xs font-medium">
+                Year
               </Label>
 
               <div className="relative">
                 <select
-                  id="batch"
-                  value={batch}
-                  onChange={(e) => setBatch(e.target.value)}
+                  id="year"
+                  value={year}
+                  onChange={(e) => setYear(e.target.value)}
                   required
                   className="flex h-10 w-full appearance-none rounded-md border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 pr-10 text-sm text-gray-900 dark:text-slate-100 outline-none transition focus:border-[#006f73] dark:focus:border-indigo-500 focus:ring-1 focus:ring-[#006f73]"
                 >
                   <option value="" disabled>
-                    Select your batch
+                    Select your year
                   </option>
 
-                  {BATCHES.map((batchOption) => (
-                    <option key={batchOption} value={batchOption}>
-                      {batchOption}
+                  {YEARS.map((yearOption) => (
+                    <option key={yearOption} value={yearOption}>
+                      {yearOption}
                     </option>
                   ))}
                 </select>
