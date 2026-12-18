@@ -15,28 +15,28 @@ export default async function StudentLayout({ children }: { children: React.Reac
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col text-slate-100">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#0b2227] flex flex-col text-gray-900 dark:text-[#e2f5ee]">
       {/* Unified Single Student Navbar */}
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-slate-800 bg-white/95 dark:bg-[#0b2227]/95 backdrop-blur-md">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
           <Logo href="/student" size="md" subtitle="Student Portal" />
 
           {/* Nav items */}
-          <nav className="flex items-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-300">
-            <Link href="/student" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+          <nav className="flex items-center gap-5 text-xs font-medium text-gray-600 dark:text-slate-300">
+            <Link href="/student" className="hover:text-[#006f73] dark:hover:text-emerald-400 transition-colors">
               Dashboard
             </Link>
-            <Link href="/student/results" className="hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1">
-              <BarChart3 className="w-3.5 h-3.5 text-indigo-500" />
+            <Link href="/student/results" className="hover:text-[#006f73] dark:hover:text-emerald-400 transition-colors flex items-center gap-1">
+              <BarChart3 className="w-3.5 h-3.5 text-[#006f73] dark:text-emerald-400" />
               Scorecard
             </Link>
           </nav>
 
           {/* Right actions: ThemeToggle + Student Info + Logout */}
           <div className="flex items-center gap-2.5">
-            <div className="hidden md:flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
-              <User className="w-3.5 h-3.5 text-indigo-600 dark:text-blue-400" />
-              <span className="font-medium text-slate-800 dark:text-slate-200">{session.user.name}</span>
+            <div className="hidden md:flex items-center gap-2 px-3 py-1 rounded-lg bg-gray-100 dark:bg-[#143a41] border border-gray-200 dark:border-slate-800 text-xs">
+              <User className="w-3.5 h-3.5 text-[#006f73] dark:text-emerald-400" />
+              <span className="font-medium text-gray-800 dark:text-slate-200">{session.user.name}</span>
             </div>
 
             <ThemeToggle />
